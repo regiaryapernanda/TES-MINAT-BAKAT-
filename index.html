@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temukan Jurusanmu | Tes Minat & Bakat</title>
+<style>
+:root{--navy:#14213d;--blue:#2457c5;--sky:#eaf1ff;--ink:#20283a;--muted:#667085;--line:#e4e8f0;--bg:#f5f7fb;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(130deg,#14213d,#2457c5);color:white;padding:42px 20px 56px;text-align:center}
+header h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}header p{max-width:700px;margin:auto;color:#e6edff}
+main{max-width:920px;margin:-25px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 8px 25px #1725540b}
+h2{font-size:22px;margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+button,select,input{font:inherit}button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:12px 20px;font-weight:650;cursor:pointer}button:hover{filter:brightness(.95)}button.secondary{background:#edf1f8;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.field{display:grid;gap:6px;margin:14px 0}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #ccd3df;border-radius:9px;background:white}
+.progress{height:8px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:16px 0}.progress span{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
+.question{padding:17px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question p{font-weight:650;margin:0 0 10px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid #d6dce7;border-radius:9px;padding:8px 12px;color:#354052;background:white;cursor:pointer}.choice input{accent-color:var(--blue);margin-right:5px}.choice:has(input:checked){background:var(--sky);border-color:var(--blue);color:#173b91}
+.hidden{display:none!important}.tag{display:inline-block;background:var(--sky);color:#244ca5;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700;margin:3px}
+.result-card{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0}.result-card h3{margin:0 0 5px;color:var(--navy)}.scorebar{height:8px;background:#edf0f5;border-radius:10px;margin:7px 0 12px;overflow:hidden}.scorebar span{display:block;height:100%;background:var(--green)}
+ul{padding-left:20px;margin:8px 0}.notice{background:#fff8e8;border:1px solid #f2dfad;border-radius:11px;padding:13px;color:#6c5015;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 35px}
+@media(max-width:600px){.panel{padding:18px}header{padding:34px 18px 48px}.row{display:grid}.choices{display:grid;grid-template-columns:1fr 1fr}.choice{font-size:14px}}
+@media print{body{background:white}.no-print,header{display:none!important}main{margin:0;max-width:none}.panel{box-shadow:none;break-inside:avoid}}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.filter{width:100%;padding:11px;border:1px solid #ccd3df;border-radius:9px;margin:10px 0}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:650}
+@media print{details>*{display:block}}
+body::after{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Ctext x='180' y='120' text-anchor='middle' transform='rotate(-28 180 120)' font-family='Arial' font-size='20' font-weight='bold' fill='%2314213d' fill-opacity='0.09'%3EREGI ARYA PERNANDA%3C/text%3E%3C/svg%3E");-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+</head>
+<body>
+<header>
+<h1>Temukan Jurusanmu</h1>
+<p>Tes eksplorasi minat dan gaya belajar untuk membantu mengenali bidang kuliah yang mungkin cocok, lalu melihat contoh perguruan tinggi.</p>
+</header>
+<main>
+<section class="panel" id="intro">
+<h2>Mulai kenali minatmu</h2>
+<p class="muted">Jawab berdasarkan hal yang benar-benar kamu sukai, bukan karena jurusan tertentu sedang populer atau dianggap menjanjikan.</p>
+<div class="row">
+<div class="field"><label for="student">Nama</label><input id="student" placeholder="Nama kamu"></div>
+<div class="field"><label for="region">Preferensi lokasi kampus</label><select id="region"><option value="all">Semua wilayah Indonesia</option><option value="west">Jawa bagian barat (Banten/Jakarta/Jawa Barat)</option><option value="central">Jawa Tengah & DI Yogyakarta</option><option value="east">Jawa Timur & Bali</option><option value="sumatra">Sumatra</option><option value="other">Kalimantan, Sulawesi, NTB/NTT, Maluku & Papua</option></select></div>
+</div>
+<div class="field"><label for="rapor">Rata-rata nilai rapor semester 1–5 (opsional, skala 0–100)</label><input id="rapor" type="number" min="0" max="100" step="0.01" placeholder="Contoh: 87.5"></div>
+<div class="notice">Catatan: ini alat eksplorasi pendidikan, bukan tes psikologi atau penentu masa depan. Hasilnya adalah rekomendasi awal yang perlu dibandingkan dengan mata pelajaran, kurikulum, biaya, lokasi, dan akreditasi program studi.</div>
+<p><button onclick="startTest()">Mulai tes</button></p>
+</section>
+
+<section class="panel hidden" id="quiz">
+<div class="row"><div><h2>Tes minat</h2><div class="small" id="counter">Pertanyaan 1 dari 24</div></div><div style="text-align:right"><strong id="percent">0%</strong></div></div>
+<div class="progress"><span id="progress"></span></div>
+<div id="questions"></div>
+<div class="row no-print"><button class="secondary" id="prev" onclick="move(-1)">Sebelumnya</button><button id="next" onclick="move(1)">Berikutnya</button></div>
+</section>
+
+<section class="panel hidden" id="results">
+<div class="row"><div><h2 id="resultTitle">Hasil eksplorasi</h2><p class="muted" id="resultSubtitle"></p></div><button class="secondary no-print" onclick="window.print()">Cetak / simpan PDF</button></div>
+<h3>Profil minat</h3><div id="profile"></div>
+<h3 style="margin-top:24px">Bidang dan jurusan yang disarankan</h3><p class="muted small">Urutan disusun dari kecocokan jawabanmu, bukan jaminan bahwa kamu pasti cocok atau akan berhasil di jurusan tersebut.</p><div id="majors"></div>
+<h3 style="margin-top:24px">Pilihan prodi D3, D4, dan S1</h3><p class="small">Sesuai tiga minat teratasmu. Ketersediaan prodi berbeda di tiap kampus.</p><div class="scroll"><table><thead><tr><th>Minat</th><th>D3</th><th>D4 (sarjana terapan)</th><th>S1</th></tr></thead><tbody id="jenjang"></tbody></table></div>
+<h3 style="margin-top:24px">Keketatan prodi per fakultas (SNBP 2026)</h3>
+<p class="small">Keketatan = daya tampung ÷ pendaftar. Makin kecil persennya, makin ketat. Data hanya sebagian prodi populer.</p>
+<p id="raporInfo"></p>
+<input class="filter" id="qk" placeholder="Cari prodi, fakultas, atau kampus" oninput="tabel()">
+<div class="scroll"><table><thead><tr><th>Prodi / fakultas</th><th>Kampus</th><th>Kursi / pendaftar</th><th>Keketatan</th><th>Target rapor*</th></tr></thead><tbody id="tk"></tbody></table></div>
+<p class="small">*Target rapor adalah perkiraan kasar buatan halaman ini berdasarkan keketatan, <b>bukan data resmi dan bukan rata-rata rapor mahasiswa yang diterima</b>. SNBP juga menimbang prestasi, rekam jejak sekolah, dan kriteria tiap PTN.</p>
+<p class="small">Sumber: <a href="https://www.medcom.id/pendidikan/news-pendidikan/3NOxD8yb-daftar-20-prodi-ui-dengan-kuota-terbanyak-di-snbp-2026-mana-yang-paling-ketat">Medcom (UI)</a>, <a href="https://portalbpsdm.jambiprov.go.id/artikel/pekerjaan-pendidikan/upi-borong-peminat-terbanyak-snbp-2026-ketatnya-persaingan-masuk-perguruan-tinggi-negeri/">BPSDM Jambi</a>, <a href="https://www.medcom.id/pendidikan/news-pendidikan/yNLZr2vk-10-prodi-terketat-di-snbp-2026-rekomendasi-pilihan-di-2027">Medcom (Unesa)</a>.</p>
+<h3 style="margin-top:24px">Kampus negeri, swasta, dan kementerian</h3>
+<p class="small"><b>Kategori Sulit, Biasa, dan Mudah adalah perkiraan umum tingkat persaingan, bukan data resmi atau penilaian mutu.</b> Tiap prodi bisa berbeda: kedokteran di kampus kategori Biasa tetap sangat ketat. Daftar ini hanya sebagian; cek prodi dan akreditasinya. Seluruh perguruan tinggi (negeri dan swasta) dapat dicari di <a href="https://pddikti.kemdiktisaintek.go.id">PDDikti</a>.</p>
+<input class="filter" id="qc" placeholder="Cari nama kampus" oninput="kampus()"><p class="small">Klik nama kampus untuk membuka jurusannya. Kategori jurusan juga perkiraan.</p><select class="filter" id="kat" onchange="kampus()"><option value="">Semua kategori</option><option>Sulit</option><option>Biasa</option><option>Mudah</option></select><div id="campuses"></div>
+<h3 style="margin-top:24px">Sekolah kedinasan</h3><p class="small">Seleksinya terpisah dari SNBP/SNBT dan umumnya Sulit. Syarat, kuota, biaya, dan ikatan dinas berubah tiap tahun. Cek di <a href="https://dikdin.bkn.go.id">dikdin.bkn.go.id</a>.</p><div id="dinas"></div>
+<div class="notice" style="margin-top:18px"><b>Langkah berikutnya:</b> cek kurikulum dan mata kuliah di situs resmi kampus, akreditasi program studi, jalur masuk, biaya kuliah, beasiswa, serta peluang belajar/praktik. Nama program dan penerimaan mahasiswa dapat berubah.</div>
+<div class="no-print" style="margin-top:18px"><button onclick="restart()">Ulangi tes</button></div>
+</section>
+</main>
+<footer><b>REGI ARYA PERNANDA</b><br>Temukan Jurusanmu · Hasil tes bersifat panduan awal, bukan keputusan final.</footer>
+<script>
+const scale=[["Tidak suka",0],["Kurang suka",1],["Netral",2],["Suka",3],["Sangat suka",4]];
+const groups={
+R:{name:"Realistis — Praktis & teknis",desc:"Cenderung menikmati kegiatan praktik, alat, mesin, eksperimen terapan, atau membangun sesuatu."},
+I:{name:"Investigatif — Analitis & ilmiah",desc:"Cenderung suka meneliti, memahami sebab-akibat, memecahkan masalah, dan mengolah data."},
+A:{name:"Artistik — Kreatif",desc:"Cenderung menikmati ide baru, desain, musik, tulisan, dan cara mengekspresikan gagasan."},
+S:{name:"Sosial — Suka membantu",desc:"Cenderung menikmati mengajar, mendampingi, berkomunikasi, dan memahami kebutuhan orang."},
+E:{name:"Wirausaha — Kepemimpinan & bisnis",desc:"Cenderung suka menginisiasi kegiatan, bernegosiasi, memimpin, dan mengembangkan usaha."},
+C:{name:"Konvensional — Terstruktur",desc:"Cenderung nyaman dengan ketelitian, administrasi, pengelolaan informasi, dan prosedur yang jelas."}
+};
+const qs=[
+["Saya suka merakit, memperbaiki, atau memahami cara kerja suatu benda.","R"],["Saya tertarik melakukan eksperimen sains atau praktik laboratorium.","I"],["Saya senang membuat desain, karya visual, musik, atau tulisan kreatif.","A"],["Saya senang membantu teman memahami pelajaran atau masalahnya.","S"],["Saya tertarik memimpin kegiatan atau mengatur sebuah proyek.","E"],["Saya menikmati menyusun data, jadwal, atau dokumen dengan rapi.","C"],
+["Saya tertarik pada mesin, teknologi, konstruksi, atau proses produksi.","R"],["Saya suka mencari pola dan menganalisis informasi sebelum mengambil kesimpulan.","I"],["Saya suka mencari cara unik untuk menyampaikan sebuah pesan atau cerita.","A"],["Saya tertarik memahami perilaku manusia dan hubungan sosial.","S"],["Saya tertarik memasarkan ide, produk, atau layanan.","E"],["Saya teliti ketika memeriksa angka, catatan, atau detail kecil.","C"],
+["Saya lebih suka belajar melalui praktik langsung daripada hanya membaca teori.","R"],["Saya menikmati matematika, sains, atau pemecahan soal yang menantang.","I"],["Saya tertarik pada fotografi, film, seni, atau industri kreatif.","A"],["Saya ingin berkontribusi pada pendidikan, kesehatan, atau pelayanan masyarakat.","S"],["Saya suka membuat rencana agar sebuah tujuan dapat tercapai.","E"],["Saya nyaman bekerja dengan aturan, sistem, dan langkah yang teratur.","C"],
+["Saya tertarik pada energi, material, otomotif, atau teknologi manufaktur.","R"],["Saya ingin mengetahui bagaimana teknologi atau alam bekerja secara mendalam.","I"],["Saya suka mengembangkan konsep atau ide yang orisinal.","A"],["Saya mudah tertarik mendengarkan sudut pandang dan kebutuhan orang lain.","S"],["Saya tertarik pada kewirausahaan, organisasi, atau pengelolaan bisnis.","E"],["Saya suka mengelola informasi secara sistematis dan akurat.","C"]
+];
+const majors={
+R:[["Teknik Mesin","Teknik mesin, otomotif, manufaktur, dan perancangan mesin."],["Teknik Elektro","Sistem listrik, elektronika, kendali, dan telekomunikasi."],["Teknik Sipil","Infrastruktur, struktur bangunan, transportasi, dan konstruksi."],["Teknik Metalurgi / Material","Sifat, pengolahan, pemilihan, dan rekayasa logam maupun material."],["Teknik Industri","Sistem produksi, proses kerja, kualitas, dan efisiensi."],["Teknik Pertambangan","Eksplorasi dan pengelolaan sumber daya mineral dengan perhatian pada keselamatan dan lingkungan."]],
+I:[["Informatika / Ilmu Komputer","Pemrograman, algoritma, data, dan sistem komputasi."],["Statistika / Sains Data","Analisis data, pemodelan, dan pengambilan keputusan berbasis data."],["Kimia / Teknik Kimia","Sifat zat, proses kimia, laboratorium, dan proses industri."],["Biologi / Bioteknologi","Makhluk hidup, riset hayati, dan penerapan biologi."],["Fisika","Fenomena alam, pemodelan, instrumentasi, dan riset."],["Kedokteran / Kesehatan","Ilmu kesehatan dan pelayanan pasien; membutuhkan kesiapan akademik serta pendidikan profesi."]],
+A:[["Desain Komunikasi Visual","Komunikasi visual, ilustrasi, identitas merek, dan media digital."],["Film dan Televisi","Produksi audiovisual, penyutradaraan, penulisan, dan penyuntingan."],["Sastra / Bahasa","Bahasa, karya sastra, budaya, dan penulisan."],["Desain Produk","Perancangan produk yang mempertimbangkan fungsi dan pengalaman pengguna."],["Musik","Teori, penciptaan, pertunjukan, dan produksi musik."]],
+S:[["Psikologi","Perilaku dan proses mental manusia; beberapa jalur profesi memerlukan pendidikan lanjutan."],["Pendidikan","Pembelajaran, pengajaran, dan pengembangan pendidikan."],["Ilmu Komunikasi","Komunikasi publik, media, hubungan masyarakat, dan strategi pesan."],["Kesehatan Masyarakat","Promosi kesehatan, pencegahan, dan kesehatan populasi."],["Ilmu Kesejahteraan Sosial","Pendampingan individu, keluarga, dan komunitas."]],
+E:[["Manajemen","Pengelolaan organisasi, strategi, pemasaran, dan sumber daya."],["Bisnis Digital","Bisnis, teknologi digital, produk, dan pemasaran."],["Administrasi Bisnis","Operasi, organisasi, layanan, dan pengembangan bisnis."],["Akuntansi","Pencatatan, pemeriksaan, dan analisis informasi keuangan."],["Ilmu Hukum","Sistem hukum, argumentasi, regulasi, dan penyelesaian persoalan hukum."]],
+C:[["Akuntansi","Pelaporan keuangan, audit, dan sistem informasi akuntansi."],["Administrasi Publik","Kebijakan, tata kelola, dan layanan pemerintahan."],["Sistem Informasi","Pengelolaan proses bisnis dengan dukungan sistem dan teknologi."],["Manajemen Logistik","Pengadaan, persediaan, distribusi, dan rantai pasok."],["Perpustakaan dan Sains Informasi","Pengelolaan informasi, arsip, dan layanan pengetahuan."]]
+};
+const schools={
+"Teknik Mesin":["Institut Teknologi Bandung (ITB)","Universitas Indonesia (UI)","Universitas Gadjah Mada (UGM)","Institut Teknologi Sepuluh Nopember (ITS)","Universitas Diponegoro (Undip)"],
+"Teknik Elektro":["ITB","UI","UGM","ITS","Universitas Brawijaya (UB)"],
+"Teknik Sipil":["ITB","UI","UGM","Undip","Universitas Sebelas Maret (UNS)"],
+"Teknik Metalurgi / Material":["ITB","UI","UGM","ITS","Universitas Sultan Ageng Tirtayasa (Untirta)"],
+"Teknik Industri":["ITB","UI","UGM","ITS","Telkom University"],
+"Teknik Pertambangan":["ITB","Universitas Hasanuddin (Unhas)","UPN Veteran Yogyakarta","Universitas Sriwijaya (Unsri)","Universitas Muslim Indonesia (UMI)"],
+"Informatika / Ilmu Komputer":["UI","ITB","UGM","ITS","Telkom University"],
+"Statistika / Sains Data":["IPB University","ITS","UGM","UI","Universitas Padjadjaran (Unpad)"],
+"Kimia / Teknik Kimia":["ITB","UI","UGM","ITS","Undip"],
+"Biologi / Bioteknologi":["IPB University","UGM","UI","Unpad","Universitas Airlangga (Unair)"],
+"Fisika":["ITB","UGM","UI","ITS","Unpad"],
+"Kedokteran / Kesehatan":["UI","UGM","Unair","Unpad","Undip"],
+"Desain Komunikasi Visual":["ITB","ISI Yogyakarta","Telkom University","Universitas Trisakti","Universitas Multimedia Nusantara (UMN)"],
+"Film dan Televisi":["ISI Yogyakarta","Institut Kesenian Jakarta (IKJ)","UMN","Universitas Padjadjaran (Unpad)"],
+"Sastra / Bahasa":["UI","UGM","Unpad","Universitas Sanata Dharma","Undip"],
+"Desain Produk":["ITB","ITS","ISI Yogyakarta","Telkom University"],
+"Musik":["ISI Yogyakarta","Institut Seni Indonesia Denpasar","IKJ","Universitas Pelita Harapan (UPH)"],
+"Psikologi":["UI","UGM","Unpad","Unair","Universitas Negeri Jakarta (UNJ)"],
+"Pendidikan":["UPI","UNJ","UNY","UGM","Universitas Negeri Malang (UM)"],
+"Ilmu Komunikasi":["UI","UGM","Unpad","Undip","Telkom University"],
+"Kesehatan Masyarakat":["UI","Unair","Undip","Unhas","Universitas Jenderal Soedirman (Unsoed)"],
+"Ilmu Kesejahteraan Sosial":["UI","Unpad","UGM","Unair"],
+"Manajemen":["UI","UGM","ITB","Unpad","Universitas Prasetiya Mulya"],
+"Bisnis Digital":["Telkom University","Universitas Padjadjaran (Unpad)","Universitas Negeri Jakarta (UNJ)","Universitas Brawijaya (UB)"],
+"Administrasi Bisnis":["Unpad","Undip","UB","Telkom University"],
+"Akuntansi":["UI","UGM","Unpad","Undip","UB"],
+"Ilmu Hukum":["UI","UGM","Unpad","Undip","Universitas Airlangga (Unair)"],
+"Administrasi Publik":["UGM","Unpad","Undip","UB","Universitas Sriwijaya (Unsri)"],
+"Sistem Informasi":["UI","ITS","UGM","Telkom University","UB"],
+"Manajemen Logistik":["Universitas Logistik dan Bisnis Internasional (ULBI)","ITS","Undip","UB"],
+"Perpustakaan dan Sains Informasi":["UI","Unpad","UGM","Universitas Pendidikan Indonesia (UPI)"]
+};
+// [prodi, fakultas, kampus, daya tampung, pendaftar]
+const ketat=[
+...`Ilmu Hukum,Hukum,114,1690;Ilmu Psikologi,Psikologi,66,1315;Pendidikan Dokter,Kedokteran,60,2175;Akuntansi,Ekonomi dan Bisnis,60,1396;Manajemen,Ekonomi dan Bisnis,60,1352;Ilmu Komputer,Ilmu Komputer,50,841;Ilmu Keperawatan,Ilmu Keperawatan,50,640;Sistem Informasi,Ilmu Komputer,50,640;Teknik Industri,Teknik,47,665;Kesehatan Masyarakat,Kesehatan Masyarakat,45,507;Teknik Mesin,Teknik,40,505;Teknik Sipil,Teknik,40,490;Farmasi,Farmasi,39,729;Teknik Metalurgi dan Material,Teknik,34,436;Ilmu Komunikasi,Ilmu Sosial dan Ilmu Politik,33,1020;Administrasi Niaga,Ilmu Administrasi,33,460;Administrasi Fiskal,Ilmu Administrasi,33,438;Administrasi Negara,Ilmu Administrasi,33,334;Terapi Okupasi (D4),Vokasi,31,618;Kedokteran Gigi,Kedokteran Gigi,31,580`.split(';').map(x=>{let [p,f,d,n]=x.split(',');return [p,f,'UI',+d,+n]}),
+['FTTM','Teknik Pertambangan dan Perminyakan','ITB',95,2022],['STEI','Teknik Elektro dan Informatika','ITB',52,1847],['FTMD','Teknik Mesin dan Dirgantara','ITB',76,1621],['Kedokteran','Kedokteran','UGM',53,1899],['Kedokteran','Kedokteran','Unair',63,1546],['Farmasi','Farmasi','Unpad',50,1621],['Keperawatan','Keperawatan','Unpad',58,1603],['Hukum','Hukum','Undip',184,1530],['Keperawatan','Tidak dicantumkan','Unesa',10,1693]];
+const target=r=>r<3?92:r<5?90:r<8?88:85;
+function tabel(){let q=document.getElementById('qk').value.toLowerCase(),me=parseFloat(document.getElementById('rapor').value);
+document.getElementById('tk').innerHTML=ketat.filter(x=>x.slice(0,3).join(' ').toLowerCase().includes(q)).sort((a,b)=>a[3]/a[4]-b[3]/b[4]).map(([p,f,u,d,n])=>{let r=d/n*100,t=target(r);return `<tr><td><b>${p}</b><br><span class="small">Fakultas/sekolah: ${f}</span></td><td>${u}</td><td>${d} / ${n}</td><td>${r.toFixed(2)}%</td><td>≥ ${t}${isNaN(me)?'':me>=t?' ✓':` (kurang ${(t-me).toFixed(1)})`}</td></tr>`}).join('')||'<tr><td colspan="5">Tidak ada data yang cocok. Cek daya tampung di situs SNPMB.</td></tr>'}
+function info(){let v=parseFloat(document.getElementById('rapor').value);document.getElementById('raporInfo').textContent=isNaN(v)?'Isi rata-rata rapor di halaman awal untuk membandingkannya dengan target.':`Rata-rata rapormu: ${v}. Tanda ✓ berarti sudah mencapai target perkiraan, bukan jaminan diterima.`}
+const ptn={
+west:"UI, ITB, IPB University, Unpad, UPI, UNJ, Unsoed tidak termasuk, Untirta, Unsil, Unsika, UPN Veteran Jakarta, Universitas Singaperbangsa Karawang, UIN Jakarta, UIN Bandung, UIN Banten, ISBI Bandung, Politeknik Negeri Jakarta, Politeknik Negeri Bandung, Politeknik Manufaktur Bandung, Politeknik Negeri Media Kreatif, Politeknik Negeri Indramayu, Politeknik Negeri Subang, Universitas Terbuka",
+central:"UGM, Undip, UNS, Unnes, UNY, Unsoed, Untidar, UPN Veteran Yogyakarta, ISI Yogyakarta, ISI Surakarta, UIN Yogyakarta, UIN Semarang, UIN Surakarta, UIN Purwokerto, Politeknik Negeri Semarang, Politeknik Negeri Cilacap",
+east:"ITS, Unair, UB, Universitas Negeri Malang, Unesa, Universitas Jember, Universitas Trunojoyo Madura, UPN Veteran Jawa Timur, UIN Surabaya, UIN Malang, Universitas Udayana, Undiksha, ISI Bali, PENS, PPNS, Politeknik Negeri Malang, Politeknik Negeri Jember, Politeknik Negeri Madiun, Politeknik Negeri Banyuwangi, Politeknik Negeri Bali",
+sumatra:"Universitas Syiah Kuala, Universitas Malikussaleh, Universitas Teuku Umar, Universitas Samudra, ISBI Aceh, USU, Unimed, Universitas Andalas, UNP, ISI Padang Panjang, Universitas Riau, UMRAH, Universitas Jambi, Unsri, Universitas Bengkulu, Unila, Itera, Universitas Bangka Belitung, UIN Medan, UIN Ar-Raniry, UIN Imam Bonjol, UIN Suska Riau, UIN Raden Fatah, UIN Raden Intan, Politeknik Negeri Medan, Politeknik Negeri Padang, Politeknik Negeri Sriwijaya, Politeknik Negeri Lampung, Politeknik Negeri Batam, Politeknik Negeri Lhokseumawe, Politeknik Negeri Bengkalis",
+other:"Universitas Tanjungpura, Universitas Palangka Raya, Universitas Lambung Mangkurat, Universitas Mulawarman, Universitas Borneo Tarakan, ITK, Unhas, UNM, ITH, Universitas Sulawesi Barat, Universitas Tadulako, Universitas Halu Oleo, Universitas Sembilanbelas November Kolaka, Universitas Sam Ratulangi, Unima, Universitas Negeri Gorontalo, Universitas Mataram, Universitas Nusa Cendana, Universitas Timor, Universitas Pattimura, Universitas Khairun, Universitas Cenderawasih, Universitas Papua, Universitas Musamus, ISBI Tanah Papua, UIN Alauddin, UIN Antasari, Politeknik Negeri Pontianak, Politeknik Negeri Banjarmasin, Politeknik Negeri Samarinda, Politeknik Negeri Balikpapan, Politeknik Negeri Ujung Pandang, Politeknik Negeri Manado, Politeknik Negeri Kupang, Politeknik Negeri Ambon"};
+ptn.west=ptn.west.replace('Unsoed tidak termasuk, ','').replace(', Universitas Singaperbangsa Karawang','');
+const pts={west:"Telkom University, BINUS University, Universitas Prasetiya Mulya, Universitas Katolik Parahyangan, Unika Atma Jaya, UPH, UMN, Universitas Trisakti, Universitas Tarumanagara, Universitas Gunadarma, Universitas Islam Bandung, Universitas Pasundan, Universitas Mercu Buana, Universitas Esa Unggul, Universitas Pamulang, Universitas Bina Sarana Informatika",central:"UII, Universitas Muhammadiyah Yogyakarta, Universitas Sanata Dharma, Universitas Atma Jaya Yogyakarta, UKSW, Universitas Ahmad Dahlan, Unika Soegijapranata, Universitas Muhammadiyah Surakarta, Universitas Dian Nuswantoro, Universitas Amikom Yogyakarta",east:"Universitas Ciputra, Universitas Kristen Petra, Ubaya, Universitas Muhammadiyah Malang, Unisma, Universitas Dinamika, Universitas Warmadewa",sumatra:"Universitas HKBP Nommensen, Universitas Medan Area, UMSU, Universitas Islam Riau, Universitas Bina Darma, Universitas Bandar Lampung",other:"UMI, Universitas Bosowa, Universitas Muhammadiyah Makassar, Universitas Muhammadiyah Banjarmasin, Universitas Klabat"};
+const lain={west:"Politeknik Energi dan Pertambangan Bandung|ESDM,Poltekkes Kemenkes Jakarta III|Kesehatan,Poltekkes Kemenkes Bandung|Kesehatan,Politeknik STMI Jakarta|Perindustrian,Politeknik Pariwisata NHI Bandung|Pariwisata,Politeknik Ketenagakerjaan|Ketenagakerjaan,Politeknik Kesejahteraan Sosial Bandung|Sosial,Politeknik AUP|Kelautan dan Perikanan,Politeknik Enjiniring Pertanian Indonesia|Pertanian",central:"PEM Akamigas Cepu|ESDM,Poltekkes Kemenkes Semarang|Kesehatan,Poltekkes Kemenkes Yogyakarta|Kesehatan,Sekolah Tinggi Multi Media Yogyakarta|Komunikasi dan Digital,Sekolah Tinggi Pertanahan Nasional|ATR/BPN",east:"Poltekkes Kemenkes Surabaya|Kesehatan,Poltekkes Kemenkes Malang|Kesehatan,Politeknik Pariwisata Bali|Pariwisata",sumatra:"Poltekkes Kemenkes Medan|Kesehatan,Poltekkes Kemenkes Palembang|Kesehatan,Politeknik Pariwisata Medan|Pariwisata",other:"Poltekkes Kemenkes Makassar|Kesehatan,Poltekkes Kemenkes Banjarmasin|Kesehatan,Politeknik Pariwisata Makassar|Pariwisata"};
+const sulit="UI,ITB,UGM,IPB University,Unpad,ITS,Unair,Undip,UB".split(',');
+const biasa="PEM Akamigas Cepu,Politeknik Energi dan Pertambangan Bandung,UPI,UNJ,UNS,Unnes,UNY,Unsoed,USU,Universitas Andalas,Unhas,Universitas Udayana,Universitas Negeri Malang,Unesa,Universitas Jember,UPN Veteran Jakarta,UPN Veteran Yogyakarta,UPN Veteran Jawa Timur,Universitas Syiah Kuala,Unsri,Unila,UNP,Universitas Riau,UIN Jakarta,UIN Bandung,UIN Yogyakarta,UIN Malang,Politeknik Negeri Bandung,Politeknik Negeri Jakarta,PENS,PPNS,Telkom University,BINUS University,Universitas Prasetiya Mulya,UII,Politeknik Pariwisata NHI Bandung".split(',');
+const dinas=[['PKN STAN','Kementerian Keuangan','keuangan negara, pajak'],['IPDN','Kementerian Dalam Negeri','pemerintahan'],['Polstat STIS','BPS','statistika, komputasi'],['STMKG','BMKG','meteorologi, geofisika'],['STIN','BIN','intelijen'],['Poltek SSN','BSSN','keamanan siber'],['Poltekpin','Kementerian Hukum','hukum terapan'],['Poltekimipas','Kementerian Imigrasi dan Pemasyarakatan','imigrasi, pemasyarakatan'],['Sekolah Kemenhub','Kementerian Perhubungan','transportasi darat, laut, udara']];
+const jenjang={R:['Teknik Mesin, Teknik Listrik, Teknik Sipil','Teknik Otomotif, Mekatronika, Konstruksi Gedung','Teknik Mesin, Elektro, Sipil, Industri'],I:['Teknik Informatika, Analis Kimia, Keperawatan','Teknologi Laboratorium Medis, Rekayasa Perangkat Lunak','Informatika, Statistika, Farmasi, Kedokteran'],A:['Desain Grafis, Penyiaran, Bahasa Inggris','Desain Media, Animasi, Produksi Film','DKV, Desain Produk, Sastra, Seni Musik'],S:['Keperawatan, Kebidanan, Hubungan Masyarakat','Pekerjaan Sosial, Terapi Okupasi, Promosi Kesehatan','Psikologi, Pendidikan, Komunikasi, Kesehatan Masyarakat'],E:['Administrasi Bisnis, Pemasaran, Perhotelan','Bisnis Digital, Manajemen Pemasaran, Usaha Perjalanan Wisata','Manajemen, Bisnis Digital, Hukum'],C:['Akuntansi, Sekretari, Perpustakaan','Akuntansi Sektor Publik, Logistik, Administrasi Perkantoran','Akuntansi, Administrasi Publik, Sistem Informasi']};
+let minat=[];
+const wil={west:'Banten, Jakarta, Jawa Barat (dan Universitas Terbuka)',central:'Jawa Tengah dan DI Yogyakarta',east:'Jawa Timur dan Bali',sumatra:'Sumatra',other:'Kalimantan, Sulawesi, Nusa Tenggara, Maluku, Papua'};
+const khusus={'PEM Akamigas Cepu':['Teknik Produksi Minyak dan Gas','Teknik Pengolahan Minyak dan Gas','Teknik Mesin Kilang','Teknik Instrumentasi Kilang','Logistik Minyak dan Gas'],'Politeknik Energi dan Pertambangan Bandung':['Teknologi Geologi','Teknologi Pertambangan','Teknologi Metalurgi','Teknologi Konservasi Energi']};
+const singkat=n=>{let m=n.match(/\((.+)\)/),k=m?m[1]:n;return k==='UM'?'Universitas Negeri Malang':k==='Institut Seni Indonesia Denpasar'?'ISI Bali':k};
+const tingkat=['Mudah','Biasa','Sulit'];
+function jurusan(nama,naungan,katKampus){
+let daftar=khusus[nama]||Object.keys(schools).filter(j=>schools[j].some(e=>singkat(e)===nama));
+let isi=daftar.map(j=>{let t=/Kedokteran|Farmasi|Informatika|Psikologi|Hukum|Manajemen$|Akuntansi|Komunikasi$/.test(j)?2:/Fisika|Perpustakaan|Sastra|Kesejahteraan|Musik/.test(j)?0:1;if(katKampus==='Mudah')t=Math.max(0,t-1);if(katKampus==='Sulit')t=Math.max(1,t);return [j,t]}).sort((a,b)=>b[1]-a[1]).map(([j,t])=>`<li>${j}: <b>${tingkat[t]}</b></li>`).join('');
+return `<li><details><summary>${nama} <span class="small">(${naungan})</span></summary>${isi?`<ul>${isi}</ul><p class="small">Sebagian jurusan saja.</p>`:'<p class="small">Daftar jurusan belum tersedia di web ini. Cari nama kampus di <a href="https://pddikti.kemdiktisaintek.go.id">PDDikti</a>.</p>'}</details></li>`}
+function kampus(){let q=document.getElementById('qc').value.toLowerCase(),kat=document.getElementById('kat').value,pref=document.getElementById('region').value;
+document.getElementById('campuses').innerHTML=Object.keys(ptn).map(k=>{if(pref!=='all'&&pref!==k&&!q)return'';let all=[...ptn[k].split(', ').map(n=>[n,n.startsWith('UIN')?'Negeri, Kemenag':'Negeri']),...pts[k].split(', ').map(n=>[n,'Swasta']),...lain[k].split(',').map(x=>{let [n,m]=x.split('|');return [n,'Kementerian '+m]})].filter(x=>x[0].toLowerCase().includes(q));
+let isi=['Sulit','Biasa','Mudah'].filter(c=>!kat||c===kat).map(c=>{let l=all.filter(x=>(sulit.includes(x[0])?'Sulit':biasa.includes(x[0])?'Biasa':'Mudah')===c);return l.length?`<p><b>${c}</b></p><ul style="list-style:none;padding:0">${l.map(x=>jurusan(x[0],x[1],c)).join('')}</ul>`:''}).join('');
+return isi?`<details ${pref===k||q?'open':''}><summary>${wil[k]}</summary>${isi}</details>`:''}).join('')||'<p>Tidak ditemukan. Coba cari di PDDikti.</p>';
+document.getElementById('dinas').innerHTML='<ul>'+dinas.map(d=>`<li><b>${d[0]}</b> (${d[1]}): ${d[2]}</li>`).join('')+'</ul>';
+document.getElementById('jenjang').innerHTML=minat.map(k=>`<tr><td><b>${groups[k].name.split(' — ')[0]}</b></td>${jenjang[k].map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}
+let answers=Array(qs.length).fill(null),idx=0;
+function startTest(){document.getElementById('intro').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()}
+function render(){let q=qs[idx];document.getElementById('counter').textContent=`Pertanyaan ${idx+1} dari ${qs.length}`;document.getElementById('percent').textContent=Math.round((idx+(answers[idx]!==null?1:0))/qs.length*100)+'%';document.getElementById('progress').style.width=((idx+(answers[idx]!==null?1:0))/qs.length*100)+'%';document.getElementById('questions').innerHTML=`<div class="question"><p>${idx+1}. ${q[0]}</p><div class="choices">${scale.map(([label,val])=>`<label class="choice"><input type="radio" name="answer" value="${val}" ${answers[idx]===val?'checked':''}>${label}</label>`).join('')}</div></div>`;document.querySelectorAll('input[name=answer]').forEach(el=>el.addEventListener('change',e=>{answers[idx]=Number(e.target.value);document.getElementById('percent').textContent=Math.round(answers.filter(x=>x!==null).length/qs.length*100)+'%';document.getElementById('progress').style.width=(answers.filter(x=>x!==null).length/qs.length*100)+'%'}));document.getElementById('prev').disabled=idx===0;document.getElementById('next').textContent=idx===qs.length-1?'Lihat hasil':'Berikutnya'}
+function move(d){if(d===1&&answers[idx]===null){alert('Pilih salah satu jawaban terlebih dahulu.');return}if(d===1&&idx===qs.length-1){showResults();return}idx=Math.max(0,Math.min(qs.length-1,idx+d));render()}
+function showResults(){let scores={R:0,I:0,A:0,S:0,E:0,C:0};qs.forEach((q,i)=>scores[q[1]]+=answers[i]??0);let sorted=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);let total=Object.values(scores).reduce((a,b)=>a+b,0);let top=sorted.slice(0,3);let name=document.getElementById('student').value.trim();document.getElementById('resultTitle').textContent=name?`Hasil eksplorasi ${name}`:'Hasil eksplorasi minatmu';document.getElementById('resultSubtitle').textContent='Tiga kecenderungan minat teratas: '+top.map(k=>groups[k].name.split(' — ')[0]).join(', ')+'.';document.getElementById('profile').innerHTML=sorted.map(k=>`<div><b>${groups[k].name}</b> <span class="small">(${scores[k]}/16)</span><div class="scorebar"><span style="width:${scores[k]/16*100}%"></span></div><p class="small">${groups[k].desc}</p></div>`).join('');
+let seen=new Set(),list=[];for(let i=0;i<6;i++)top.forEach(k=>{let m=majors[k][i];if(m&&!seen.has(m[0])){seen.add(m[0]);list.push({name:m[0],desc:m[1],k})}});list=list.slice(0,9);document.getElementById('majors').innerHTML=list.map((m,i)=>`<div class="result-card"><h3>${i+1}. ${m.name}</h3><p class="muted">${m.desc}</p><span class="tag">Minat ${groups[m.k].name.split(' — ')[0]}</span><p class="small">Contoh kampus: ${(schools[m.name]||[]).join(', ')}</p></div>`).join('');
+minat=top;info();tabel();kampus();document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.remove('hidden')}
+function restart(){answers=Array(qs.length).fill(null);idx=0;document.getElementById('qk').value='';document.getElementById('qc').value='';document.getElementById('kat').value='';document.getElementById('results').classList.add('hidden');document.getElementById('intro').classList.remove('hidden')}
+</script>
+</body>
+</html>
